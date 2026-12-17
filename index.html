@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مكتب الإنجاز الذكي</title>
+<meta name="claude:search" content="ملف إنجاز تفاعلي لمنسوبة المدرسة على شكل مكتب أنيق بمجلدات كريمية وقائمة جانبية خضراء مزرقة، مثل موقع Google Sites. أقسامه: الأعمال المسندة بملفات وروابط، التقارير اليومية والأسبوعية والفصلية، المبادرات النوعية، الأيام والفعاليات العالمية، تهيئة البيئة المدرسية، النمو المهني والدورات، والتكليفات الإضافية، ولكل قسم لوحة إحصائيات وإضافة وتعديل. يشبه ملف الإنجاز الرقمي أو البورتفوليو المهني.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3efe8;--ink:#1f2b29;--mut:#6b655b;--teal:#0f5a53;--teal2:#0a453f;--gold:#c9a35f;--gold2:#9c7631;--goldl:#ead6aa;--cream:#fbf7ef;--cream2:#efe3cc;--line:rgba(190,160,105,.28);--glass:rgba(255,255,255,.58);--sh:0 14px 34px -18px rgba(110,85,40,.42)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1100px 520px at 12% -10%,#fff,transparent 70%),linear-gradient(#f6f2ec,#efe8dc);color:var(--ink);font:16px/1.65 Almarai,Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.2;font-weight:800}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}
+svg.i{width:1.4em;height:1.4em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+<style>
+.app{display:grid;grid-template-columns:minmax(0,1fr) 250px;min-height:100vh}
+.side{grid-column:2;grid-row:1;position:sticky;top:0;height:100vh;overflow:hidden auto;background:linear-gradient(180deg,#106159,#0b4842 62%,#083b36);color:#f3ead8;padding:16px 12px 120px;z-index:30;scrollbar-width:none}
+.side::before{content:"";position:absolute;inset:auto 0 0 0;height:240px;pointer-events:none;opacity:.12;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg fill='none' stroke='%23fff'%3E%3Cpath d='M28 4l6 18 18 6-18 6-6 18-6-18-18-6 18-6z'/%3E%3Crect x='17' y='17' width='22' height='22' transform='rotate(45 28 28)'/%3E%3C/g%3E%3C/svg%3E")}
+.side::after{content:"";position:absolute;width:520px;height:520px;border-radius:50%;bottom:-410px;right:-120px;border-top:3px solid #d4b273;box-shadow:0 -8px 24px -10px rgba(212,178,115,.7);pointer-events:none}
+.sx{display:none;width:40px;height:40px;border-radius:12px;place-items:center;background:rgba(255,255,255,.1);margin-bottom:8px}
+.logo{display:flex;align-items:center;gap:10px;padding:6px 8px 18px;margin-bottom:8px;border-bottom:1px solid rgba(255,255,255,.12)}
+.logo span{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.1);color:var(--goldl)}
+.logo b{font-size:15px;line-height:1.3}
+.nv{position:relative;display:flex;align-items:center;gap:12px;width:100%;padding:11px 14px;border-radius:14px;color:#ebe2cf;font-size:15px;transition:background .25s}
+.nv+.nv::before{content:"";position:absolute;top:0;inset-inline:12px;border-top:1px solid rgba(255,255,255,.08)}
+.nv:hover{background:rgba(255,255,255,.08)}
+.nv.on{background:linear-gradient(#fdf8ee,#efe2c6);color:var(--teal);font-weight:800;box-shadow:0 8px 18px -8px rgba(0,0,0,.55)}
+.nv.on::before,.nv.on+.nv::before{display:none}
+.nv .dot{position:absolute;inset-inline-start:34px;top:8px;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.scrim{display:none}
+@media(max-width:960px){.app{grid-template-columns:minmax(0,1fr)}.side{position:fixed;right:0;top:0;width:270px;transform:translateX(105%);transition:transform .35s}.app.open .side{transform:none}.sx{display:grid}.app.open .scrim{display:block;position:fixed;inset:0;background:rgba(5,30,27,.45);z-index:25}}
+</style>
+<nav class="side" id="side" aria-label="أقسام الملف">
+ <button class="sx" id="sx" aria-label="إغلاق القائمة"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+ <div class="logo"><span><svg class="i" viewBox="0 0 24 24"><path d="M4 19V6a2 2 0 0 1 2-2h12v13H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h12"/><path d="M8 8h6"/></svg></span><b>مكتب الإنجاز<br>الذكي</b></div>
+ <div id="navList"></div>
+</nav>
+<div class="scrim" id="scrim"></div>
+
+<style>
+.main{grid-column:1;grid-row:1;padding:0 clamp(14px,2.6vw,34px) 0;display:flex;flex-direction:column;min-height:100vh}
+.mbar{display:none;align-items:center;gap:10px;padding:12px 0 0}
+.mbar button{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:#fff;box-shadow:var(--sh);color:var(--teal)}
+.mbar b{color:var(--teal);font-size:17px}
+@media(max-width:960px){.mbar{display:flex}}
+.top{position:relative;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr) 250px;align-items:center;gap:18px;padding:22px 0 30px}
+.top::before{content:"";position:absolute;inset:0 -40px 8px;z-index:-1;background:radial-gradient(420px 220px at 55% 40%,rgba(255,255,255,.95),transparent 70%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M20 2l5 13 13 5-13 5-5 13-5-13-13-5 13-5z' fill='none' stroke='%23c9a35f' stroke-opacity='.18'/%3E%3C/svg%3E") 50% 0/40px 40px;-webkit-mask:radial-gradient(360px 200px at 55% 30%,#000 30%,transparent 75%);mask:radial-gradient(360px 200px at 55% 30%,#000 30%,transparent 75%)}
+.top::after{content:"";position:absolute;inset:auto -40px 0;height:10px;background:linear-gradient(#fffdf9,#e9dfcd);border-radius:6px;box-shadow:0 8px 14px -8px rgba(110,85,40,.45)}
+.who{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:24px;background:linear-gradient(#fffefb,#f7f0e3);border:1px solid #fff;box-shadow:var(--sh),inset 0 0 0 1px var(--line);text-align:start;transition:transform .3s}
+.who:hover{transform:translateY(-3px)}
+.av{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(#fffaf0,#efe1c2);color:var(--teal);font-size:30px;box-shadow:inset 0 0 0 2px var(--goldl),0 6px 14px -6px rgba(110,85,40,.5);flex:none}
+.who b{display:block;font-size:21px;font-weight:800;color:var(--ink)}
+.who small{display:block;font-size:13px;color:var(--mut);line-height:1.5}
+.who small em{font-style:normal;color:var(--gold2);font-weight:700}
+.ttl{text-align:center}
+.ttl h1{font-size:clamp(30px,4vw,48px);color:var(--teal)}
+.ttl svg{display:block;margin:8px auto;width:150px;height:12px}
+.ttl p{margin:0;color:var(--mut);font-size:clamp(14px,1.5vw,17px)}
+.decor{width:100%;height:auto}
+@media(max-width:1200px){.top{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}.decor{display:none}}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr);gap:14px;padding-top:14px}.ttl{order:-1}}
+</style>
+<main class="main">
+ <div class="mbar"><button id="menu" aria-label="فتح القائمة"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><b>مكتب الإنجاز الذكي</b></div>
+ <header class="top">
+  <button class="who" id="who" aria-label="تعديل بيانات صاحبة الملف"><span class="av"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c.8-3.8 3.9-6 7.5-6s6.7 2.2 7.5 6"/></svg></span><span><b id="wName">الاسم الثلاثي</b><small>المسمى الوظيفي: <em id="wRole"></em></small><small>العمل المسند: <em id="wWork"></em></small></span></button>
+  <div class="ttl"><h1>مكتب الإنجاز الذكي</h1><svg viewBox="0 0 150 12" aria-hidden="true"><path d="M4 9C40 2 110 2 146 9" fill="none" stroke="#b98d43" stroke-width="2.6" stroke-linecap="round"/></svg><p>الملف المهني التفاعلي لمنسوبة المدرسة</p></div>
+  <svg class="decor" viewBox="0 0 250 150" aria-hidden="true">
+   <defs><linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8f1ec"/><stop offset="1" stop-color="#fbf8f1"/></linearGradient></defs>
+   <rect x="4" y="2" width="110" height="128" rx="6" fill="url(#win)" stroke="#e7dcc8" stroke-width="3"/>
+   <path d="M59 2v128M4 66h110" stroke="#e7dcc8" stroke-width="3"/>
+   <circle cx="30" cy="42" r="16" fill="#cfe2d3" opacity=".7"/><circle cx="90" cy="30" r="20" fill="#d6e6d6" opacity=".6"/>
+   <g stroke="#c4a66c" stroke-width="1.3"><rect x="150" y="44" width="16" height="92" rx="2" fill="#f4ebd7"/><rect x="167" y="34" width="18" height="102" rx="2" fill="#0f5a53"/><rect x="186" y="40" width="17" height="96" rx="2" fill="#2c6f66"/><rect x="204" y="52" width="15" height="84" rx="2" fill="#efe3c9"/></g>
+   <path d="M169 50h14M169 120h14M188 56h13M188 118h13" stroke="#d9b56b" stroke-width="2"/>
+   <path d="M224 136l2-34h20l2 34z" fill="#d8b36a" stroke="#a9853f"/><path d="M226 116h20M227 108h18" stroke="#a9853f" stroke-dasharray="2 2"/>
+   <path d="M230 102l-6-38M236 102l2-44M242 102l8-34" stroke="#3a3a3a" stroke-width="2.2"/><path d="M224 64l-1-4M238 58v-4M250 68l1-4" stroke="#c9a35f" stroke-width="3"/>
+   <path d="M64 136c-12 0-17-9-17-22s8-22 12-27h26c4 5 12 14 12 27s-5 22-17 22z" fill="rgba(255,255,255,.65)" stroke="#b8cfcb" stroke-width="1.5"/>
+   <path d="M72 88C70 62 56 46 50 28M74 88c3-24 14-40 26-52M73 88c0-22 1-40 5-60" stroke="#5f8f55" stroke-width="2" fill="none"/>
+   <path d="M71 76c-9-4-16-12-18-21 9 3 16 10 18 21zM76 68c8-7 16-10 23-9-5 7-13 10-23 9z" fill="#79a86b"/>
+   <g fill="#fffdf6" stroke="#d6b979"><ellipse cx="45" cy="22" rx="5" ry="13" transform="rotate(-40 45 22)"/><ellipse cx="55" cy="20" rx="5" ry="13" transform="rotate(25 55 20)"/><ellipse cx="50" cy="15" rx="4" ry="12"/><ellipse cx="98" cy="30" rx="5" ry="13" transform="rotate(-25 98 30)"/><ellipse cx="108" cy="34" rx="5" ry="13" transform="rotate(50 108 34)"/><ellipse cx="78" cy="20" rx="5" ry="13" transform="rotate(-20 78 20)"/><ellipse cx="88" cy="22" rx="5" ry="13" transform="rotate(30 88 22)"/></g>
+   <rect x="2" y="136" width="246" height="8" rx="4" fill="#e6dac3"/>
+  </svg>
+ </header>
+
+<style>
+.view{flex:1;transform-origin:right center}
+.panel{position:relative;padding:8px clamp(12px,2vw,24px) 14px;border-radius:24px;background:var(--glass);border:1px solid rgba(255,255,255,.95);box-shadow:var(--sh),inset 0 0 0 1px var(--line);backdrop-filter:blur(8px)}
+.rib{display:inline-flex;align-items:center;gap:12px;margin:-30px -6px 4px 0;padding:11px 24px;border-radius:16px 16px 16px 6px;background:linear-gradient(135deg,#136a62,#0b4a44);color:#fbf3e1;border:2px solid #d9bb80;box-shadow:0 12px 22px -12px rgba(10,60,55,.8);font-size:clamp(17px,1.9vw,21px);font-weight:800}
+.rib svg{color:var(--goldl);width:1.55em;height:1.55em}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;align-items:start;padding-top:24px}
+@media(max-width:1200px){.g2{grid-template-columns:minmax(0,1fr)}.aside{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:700px){.aside{grid-template-columns:minmax(0,1fr)}}
+.stack{display:grid;gap:52px}
+.wrow{display:grid;gap:4px}
+.grp{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:center}
+.grp+.grp{border-top:1px dashed var(--line)}
+.rlab{display:flex;align-items:center;gap:10px;padding-inline-end:16px;border-inline-end:3px solid var(--gold);font-size:20px;font-weight:800;line-height:1.3}
+.rlab svg{color:var(--gold2);width:1.7em;height:1.7em}
+@media(max-width:640px){.grp{grid-template-columns:minmax(0,1fr);gap:0}.rlab{border:0;padding:14px 0 0}}
+.shelf{position:relative;display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--cw,150px),1fr));gap:24px 16px;padding:30px 4px 28px}
+.shelf.h{--cw:170px}
+.shelf::after{content:"";position:absolute;inset:auto -4px 8px -4px;height:11px;border-radius:8px;background:linear-gradient(rgba(255,255,255,.95),rgba(214,196,160,.55));box-shadow:0 10px 14px -8px rgba(110,85,40,.45)}
+.fold{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:22px 12px 16px;min-height:168px;border-radius:8px 16px 16px 16px;background:linear-gradient(170deg,#fffdf8,#f4ead8);box-shadow:var(--sh),inset 0 0 0 1px var(--line),inset 0 -26px 30px -22px rgba(201,163,95,.35);text-align:center;transition:transform .4s cubic-bezier(.2,.8,.2,1.25),box-shadow .4s;animation:rise .6s both;animation-delay:calc(var(--i,0)*70ms);z-index:1}
+.fold::before{content:"";position:absolute;top:-12px;right:0;width:58%;height:22px;border-radius:12px 14px 0 0;background:linear-gradient(#f1dfb9,#e2c993);z-index:-1}
+.fold:hover,.fold:focus-visible{transform:translateY(-7px)}
+.fold.h{flex-direction:row;min-height:120px;justify-content:flex-start;gap:12px;padding:18px 16px;padding-inline-end:44px;text-align:start}
+.fi{color:var(--teal)}.fi svg{width:42px;height:42px;stroke-width:1.4}
+.fold.h .fi svg{width:36px;height:36px}
+.fn{font-size:18px;font-weight:800;line-height:1.35}
+.fold.h .fn{font-size:18px}
+.fc{display:block;font-size:12.5px;color:var(--mut);font-weight:400}
+.chev{position:absolute;inset-inline-end:10px;top:50%;margin-top:-13px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(#fbf0d6,#e5cb92);color:#6d4f1b;box-shadow:0 4px 8px -4px rgba(110,85,40,.6)}
+.chev svg{width:15px;height:15px;stroke-width:2.4}
+.fold:not(.h) .chev{top:auto;bottom:10px;margin:0}.fold:not(.h){padding-bottom:30px}
+@media(max-width:640px){.fold.h{min-height:88px}.shelf{gap:22px 12px}}
+.fold.add{border:2px dashed #d7bd86;background:rgba(255,252,244,.7);color:var(--gold2);box-shadow:none}
+.fold.add::before{display:none}
+.fold.ff .fi svg{width:30px;height:30px}.fold.ff .fn{font-size:15px}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+</style>
+<style>
+.aside{display:grid;gap:22px}
+.card{padding:20px;border-radius:24px;background:var(--glass);border:1px solid #fff;box-shadow:var(--sh),inset 0 0 0 1px var(--line);backdrop-filter:blur(8px)}
+.pc{display:flex;align-items:center;gap:14px;position:relative;overflow:hidden}
+.pc::after{content:"";position:absolute;inset:auto -20% -45% -20%;height:70%;background:repeating-radial-gradient(ellipse at 50% 120%,transparent 0 9px,rgba(201,163,95,.22) 9px 10px);pointer-events:none}
+.pc .tx{flex:1}.pc .tx svg{color:var(--gold2);width:2.1em;height:2.1em;display:block;margin-bottom:6px}
+.pc h3{font-size:20px}.pc small{display:block;color:var(--mut);margin-top:6px;font-size:13px}
+.ring{display:block;flex:none}.ring .rt{fill:none;stroke:#e9e1d2;stroke-width:12}.ring .rf{fill:none;stroke:var(--teal);stroke-width:12;stroke-linecap:round;transition:stroke-dasharray 1.3s cubic-bezier(.2,.8,.2,1)}.ring text{font-weight:800;font-size:27px;fill:var(--ink);font-family:Almarai}
+.uh{display:flex;align-items:center;gap:10px;margin-bottom:12px}.uh h3{font-size:22px;flex:1}.uh svg{color:var(--gold2);width:1.8em;height:1.8em}
+.ups{list-style:none;margin:0;padding:0;display:grid;gap:10px;position:relative}
+.ups::before{content:"";position:absolute;top:16px;bottom:16px;left:7px;border-left:2px solid var(--line)}
+.up{position:relative;display:flex;gap:12px;align-items:center;padding:10px 12px;margin-left:22px;border-radius:14px;background:rgba(255,255,255,.75);border:1px solid var(--line);animation:rise .5s both}
+.up::after{content:"";position:absolute;left:-20px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px #fbf5e8}
+.up .ui{color:var(--teal);flex:none}.up .ui svg{width:28px;height:28px}
+.up b{display:block;font-size:14px;line-height:1.4}.up small{color:var(--mut);font-size:12.5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 22px;border-radius:14px;background:linear-gradient(135deg,#136a62,#0b4a44);color:#fbf3e1;font-weight:700;box-shadow:0 10px 20px -10px rgba(10,60,55,.8);transition:transform .25s}
+.btn:hover{transform:translateY(-2px)}.btn.w{width:100%;margin-top:14px}
+.gbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:14px;background:linear-gradient(#f9ecc9,#e3c483);color:#5b3f12;font-weight:800;box-shadow:0 10px 18px -10px rgba(140,100,30,.7),inset 0 1px 0 #fff;transition:transform .25s}
+.gbtn:hover{transform:translateY(-2px)}
+</style>
+<style>
+.crumb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:18px 0 34px;font-size:14px;color:var(--mut)}
+.crumb a{color:var(--teal);font-weight:700}.crumb a:hover{text-decoration:underline}
+.head{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding-bottom:18px}
+.head .rib{flex:none}
+.head p{flex:1 1 260px;margin:0;color:var(--mut);font-size:15px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin:22px 0}
+.kpi{display:flex;align-items:center;gap:12px;padding:16px;border-radius:20px;background:linear-gradient(170deg,#fffdf8,#f5ecdb);box-shadow:var(--sh),inset 0 0 0 1px var(--line);animation:rise .5s both}
+.kpi .ki{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,#136a62,#0b4a44);color:var(--goldl);flex:none}
+.kpi b{display:block;font-size:26px;line-height:1.1;color:var(--teal)}
+.kpi span{font-size:13px;color:var(--mut)}
+.dash{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;margin-bottom:22px}
+@media(max-width:900px){.dash{grid-template-columns:minmax(0,1fr)}}
+.dash .panel,.listp{padding-top:18px}
+.ph{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.ph h3{font-size:18px;flex:1}.ph svg{color:var(--gold2)}
+.cols{display:flex;align-items:flex-end;gap:10px;height:180px;padding:0 4px;border-bottom:2px solid var(--line)}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%}
+.col i{display:block;width:min(42px,70%);border-radius:10px 10px 4px 4px;background:linear-gradient(#e3c483,#c9a35f 40%,#0f5a53);transform-origin:bottom;animation:grow .9s cubic-bezier(.2,.8,.2,1) both}
+.col b{font-size:13px;color:var(--teal)}
+@keyframes grow{from{transform:scaleY(0)}}
+.cl{display:flex;gap:10px;padding:6px 4px 0}.cl span{flex:1;text-align:center;font-size:12px;color:var(--mut)}
+.tg{text-align:center}.tg .ring{margin:0 auto 8px}.tg p{margin:0 0 10px;color:var(--mut);font-size:14px}
+.tg button{color:var(--teal);font-weight:700;font-size:14px;text-decoration:underline;min-height:40px}
+.bars{display:grid;gap:12px}
+.br{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.4em;gap:10px;align-items:center;font-size:14px}
+.br .bt{height:14px;border-radius:8px;background:#ece3d2;overflow:hidden}
+.br .bt i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#d9b56b,#0f5a53);transform-origin:right;animation:growx .9s both}
+@keyframes growx{from{transform:scaleX(0)}}
+.br b{text-align:end;color:var(--teal)}
+.lh{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:16px}
+.lh h3{flex:1;font-size:19px;display:flex;align-items:center;gap:8px}.lh h3 svg{color:var(--gold2)}
+.srch{display:flex;align-items:center;gap:6px;padding:0 12px;border-radius:14px;background:#fff;border:1px solid var(--line);min-height:44px;width:min(260px,100%)}
+.srch input{border:0;outline:0;background:none;width:100%;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:38px;padding:6px 14px;border-radius:20px;border:1px solid var(--line);background:#fff;font-size:14px;font-weight:700;color:var(--mut)}
+.chip.on{background:var(--teal);border-color:var(--teal);color:#fbf3e1}
+.files{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.file{position:relative;display:flex;flex-direction:column;gap:8px;padding:18px 16px 14px;border-radius:6px 18px 18px 18px;background:linear-gradient(170deg,#fffdf9,#f6eddd);box-shadow:var(--sh),inset 0 0 0 1px var(--line);animation:rise .45s both;animation-delay:calc(var(--i,0)*40ms)}
+.file::before{content:"";position:absolute;top:0;left:0;width:26px;height:26px;background:linear-gradient(225deg,transparent 50%,#e6d3a8 50%);border-radius:0 0 0 8px}
+.file .t{display:flex;gap:10px;align-items:flex-start}
+.file .t svg{color:var(--teal);width:30px;height:30px}
+.file b{font-size:15.5px;line-height:1.45}
+.file .m{font-size:13px;color:var(--mut);display:flex;flex-wrap:wrap;gap:6px 12px}
+.file .tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{padding:2px 10px;border-radius:12px;font-size:12px;font-weight:700;background:#f1e6cd;color:#7a5a22}
+.tag.t2{background:#dcebe7;color:var(--teal)}
+.file .a{display:flex;gap:6px;align-items:center;margin-top:auto;padding-top:8px;border-top:1px solid var(--line)}
+.open{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:4px 14px;border-radius:12px;background:var(--teal);color:#fbf3e1;font-weight:700;font-size:13.5px}
+.nolink{font-size:12.5px;color:var(--mut)}
+.ibt{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:var(--mut);margin-inline-start:auto}
+.ibt+.ibt{margin:0}
+.ibt:hover{background:#f1e6cd;color:var(--teal)}
+.ibt.arm{width:auto;padding:0 10px;background:#b4432f;color:#fff;font-size:12.5px;font-weight:700}
+.empty{padding:34px 16px;text-align:center;color:var(--mut);border:2px dashed var(--line);border-radius:18px;grid-column:1/-1}
+.sample{margin:0;padding:20px 0 6px;text-align:center;font-size:13px;color:var(--mut)}
+.desk{position:relative;height:120px;margin:16px -40px 0;background:linear-gradient(#efe6d6,#e7dcc8);border-top:1px solid #fff;overflow:hidden}
+.desk svg{position:absolute;bottom:0;height:120px}
+</style>
+ <div class="view" id="view"></div>
+ <div class="desk" aria-hidden="true">
+  <svg viewBox="0 0 420 120" style="left:22%;width:420px"><path d="M30 120l40-88h300l-30 88z" fill="#1d5d57"/><path d="M70 32h300l-6 6H76z" fill="#2b726b"/><path d="M130 66l130-40" stroke="#d9b56b" stroke-width="7" stroke-linecap="round"/><path d="M262 25l14-4" stroke="#8a6a2e" stroke-width="7" stroke-linecap="round"/><path d="M200 108c10-26 30-36 50-30M210 98c-8-14-6-26 4-34M225 92c4-14 14-20 26-20" stroke="#d9b56b" stroke-width="2" fill="none" opacity=".8"/></svg>
+  <svg viewBox="0 0 200 120" style="left:3%;width:200px"><ellipse cx="100" cy="108" rx="90" ry="12" fill="#e3d5bd" stroke="#d1b98d"/><path d="M48 40h96l-8 62H56z" fill="#fffdf7" stroke="#d6bd8c" stroke-width="2"/><path d="M144 54c22 0 22 30 0 30" fill="none" stroke="#d6bd8c" stroke-width="6"/><ellipse cx="96" cy="42" rx="48" ry="7" fill="#5a3a22"/><path d="M58 70c20-8 56-8 78 0" stroke="#d9b56b" stroke-width="2" fill="none"/></svg>
+ </div>
+</main>
+</div>
+
+<style>
+.dlg{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:16px;background:rgba(8,40,36,.45);backdrop-filter:blur(4px);opacity:0;transition:opacity .3s}
+.dlg.show{opacity:1}.dlg[hidden]{display:none}
+.dbox{width:min(520px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:0 0 18px;border-radius:24px;background:linear-gradient(#fffdf9,#f7efe0);box-shadow:0 30px 70px -20px rgba(0,0,0,.55);border:1px solid #fff;transform:translateY(24px) scale(.96);transition:transform .35s}
+.dlg.show .dbox{transform:none}
+.dbox .dh{display:flex;align-items:center;gap:10px;padding:16px 20px;margin-bottom:14px;background:linear-gradient(135deg,#136a62,#0b4a44);color:#fbf3e1;border-bottom:3px solid #d9bb80;border-radius:24px 24px 0 0}
+.dbox .dh h3{flex:1;font-size:19px}.dbox .dh svg{color:var(--goldl)}
+.dbox .dh button{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12)}
+.fl{display:grid;gap:12px;padding:0 20px}
+.fl label{display:grid;gap:5px;font-size:13.5px;font-weight:700;color:var(--mut)}
+.fl input,.fl select,.fl textarea{width:100%;min-height:46px;padding:10px 12px;border-radius:12px;border:1px solid #e0d2b6;background:#fff;font-size:16px;font-weight:400;color:var(--ink)}
+.fl textarea{min-height:80px;font-size:13px;direction:ltr}
+.fl input:focus,.fl select:focus,.fl textarea:focus{outline:2px solid var(--gold);border-color:transparent}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fa{display:flex;flex-wrap:wrap;gap:8px;padding-top:4px}
+.lbtn{min-height:44px;padding:8px 16px;border-radius:12px;border:1px solid #e0d2b6;background:#fff;font-weight:700;font-size:14px}
+.lbtn.red{color:#b4432f}
+.fl hr{border:0;border-top:1px solid var(--line);margin:6px 0;width:100%}
+.toast{position:fixed;bottom:22px;left:50%;z-index:90;transform:translate(-50%,30px);opacity:0;padding:12px 22px;border-radius:14px;background:#0b4a44;color:#fbf3e1;border:1px solid #d9bb80;box-shadow:0 14px 30px -10px rgba(0,0,0,.5);transition:.35s;pointer-events:none;font-weight:700}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+<div class="dlg" id="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dT"><form class="dbox" id="dForm"></form></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P={
+home:'<path d="M3 11l9-7 9 7M5 9.5V20h5v-6h4v6h5V9.5"/>',
+folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+brief:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 12h18M10 12v2h4v-2"/>',
+users:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 4.8a3.2 3.2 0 0 1 0 6.4M17.5 14c2 .6 3.5 3 3.5 6"/>',
+doc:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6M9 9h2"/>',
+chart:'<rect x="4" y="11" width="4" height="9" rx="1"/><rect x="10" y="4" width="4" height="16" rx="1"/><rect x="16" y="8" width="4" height="12" rx="1"/>',
+cal:'<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="M8 13h.01M12 13h.01M16 13h.01M8 16.5h.01M12 16.5h.01M16 16.5h.01" stroke-width="2.6"/>',
+bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/><path d="M12 .8v.8M4.5 4l.8.8M19.5 4l-.8.8"/>',
+star:'<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="M12 11.6l1.1 2.2 2.4.4-1.7 1.7.4 2.4-2.2-1.2-2.2 1.2.4-2.4-1.7-1.7 2.4-.4z"/>',
+school:'<path d="M3 21h18M5 21V10l7-4 7 4v11M9 21v-5h6v5M12 6V2.5l3 1.2-3 1.1"/><path d="M9 12h.01M15 12h.01" stroke-width="2.6"/>',
+cap:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c2 2 10 2 12 0v-5M22 9v6"/>',
+clip:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4M8.5 10l1.5 1.5 2.5-2.5M8.5 15.5l1.5 1.5 2.5-2.5M14.5 11h1.5M14.5 16h1.5"/>',
+bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
+pie:'<path d="M12 3v9h9a9 9 0 1 1-9-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/>',
+gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
+target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/><path d="M12 12l7-7M16 5h3v3"/>',
+sprout:'<path d="M12 21v-9M12 12c0-4 3-7 8-7 0 5-3 7-8 7zM12 14c0-3-2.5-5.5-7-5.5 0 4 2.5 5.5 7 5.5z"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',left:'<path d="M15 6l-6 6 6 6"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',
+link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
+trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
+clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+user:'<circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c.8-3.8 3.9-6 7.5-6s6.7 2.2 7.5 6"/>',
+check:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 12l2.5 2.5 4.5-5"/>'};
+const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${P[n]||''}</svg>`;
+
+/* sections */
+const SEC={
+ assigned:{name:'الأعمال المسندة',short:'الأعمال المسندة',ic:'brief',unit:'ملف',add:'إضافة ملف',tl:'اسم الملف',ph:'مثال: ملف الوارد والصادر',target:8,up:'doc',desc:'ملفات العمل المسند إليك — أضيفي اسم كل ملف ورابطه ليُفتح مباشرة.'},
+ daily:{name:'التقارير اليومية',short:'اليومية',ic:'cal',unit:'تقرير',add:'إضافة تقرير يومي',tl:'عنوان التقرير',ph:'مثال: تقرير متابعة الحضور',target:20,up:'doc',parent:'reports',desc:'التقارير اليومية مع روابطها وتواريخها.'},
+ weekly:{name:'التقارير الأسبوعية',short:'الأسبوعية',ic:'cal',unit:'تقرير',add:'إضافة تقرير أسبوعي',tl:'عنوان التقرير',ph:'مثال: التقرير الأسبوعي — الأسبوع 10',target:12,up:'doc',parent:'reports',desc:'التقارير الأسبوعية مع روابطها وتواريخها.'},
+ term:{name:'التقارير الفصلية',short:'الفصلية',ic:'cal',unit:'تقرير',add:'إضافة تقرير فصلي',tl:'عنوان التقرير',ph:'مثال: التقرير الفصلي الأول',target:3,up:'doc',parent:'reports',desc:'تقارير نهاية كل فصل دراسي.'},
+ init:{name:'المبادرات النوعية',short:'المبادرات النوعية',ic:'bulb',unit:'مبادرة',add:'إضافة مبادرة',tl:'اسم المبادرة',ph:'مثال: مبادرة «قيمي هويتي»',target:4,up:'sprout',desc:'المبادرات النوعية وخططها وشواهد تنفيذها.'},
+ days:{name:'المشاركة في الأيام والفعاليات العالمية',short:'الأيام والفعاليات العالمية',ic:'star',unit:'مشاركة',add:'إضافة مشاركة',tl:'اسم اليوم أو الفعالية',ph:'مثال: اليوم العالمي للغة العربية',target:8,up:'star',desc:'المشاركات في الأيام والفعاليات العالمية والوطنية.'},
+ env:{name:'تهيئة البيئة المدرسية',short:'تهيئة البيئة المدرسية',ic:'school',unit:'عمل',add:'إضافة عمل',tl:'اسم العمل',ph:'مثال: تهيئة الفصول الدراسية',target:6,up:'school',desc:'أعمال تهيئة البيئة المدرسية وشواهدها.'},
+ grow:{name:'النمو المهني والدورات',short:'النمو المهني والدورات',ic:'cap',unit:'برنامج',add:'إضافة دورة / ورشة',tl:'اسم الدورة أو الورشة',ph:'مثال: دورة التعلم النشط',target:5,up:'cap',desc:'الدورات وورش العمل الداخلية والخارجية وساعاتها التدريبية.'},
+ extra:{name:'التكليفات الإضافية',short:'التكليفات الإضافية',ic:'clip',unit:'تكليف',add:'إضافة تكليف',tl:'اسم التكليف',ph:'مثال: عضوية لجنة الاختبارات',target:6,up:'clip',desc:'التكليفات الإضافية واللجان والمهام المسندة خارج العمل الأساسي.'}};
+const REP=['daily','weekly','term'],SHR=['init','days','env','grow','extra'],ALL=Object.keys(SEC);
+const NAV=[['home','الرئيسية','home'],['assigned','الأعمال المسندة','brief'],['reports','التقارير','chart'],['init','المبادرات النوعية','bulb'],['days','الأيام والفعاليات','star'],['env','تهيئة البيئة المدرسية','school'],['grow','النمو المهني والدورات','cap'],['extra','التكليفات الإضافية','clip'],['updates','التحديثات','bell'],['stats','الإحصائيات','pie'],['settings','الإعدادات','gear']];
+
+const MN=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],DN=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const fdate=s=>{const [y,m,d]=String(s).split('-').map(Number);return m?`${d} ${MN[m-1]} ${y}`:''};
+function when(t){const d=new Date(t),n=new Date(),a=new Date(n.getFullYear(),n.getMonth(),n.getDate()),b=new Date(d.getFullYear(),d.getMonth(),d.getDate()),df=Math.round((a-b)/864e5);let h=d.getHours();const ap=h<12?'ص':'م';h=h%12||12;const tm=`الساعة ${String(h).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')} ${ap}`;return `${df===0?'اليوم':df===1?'أمس':df>1&&df<7?DN[d.getDay()]:`${d.getDate()} ${MN[d.getMonth()]}`} - ${tm}`}
+
+function seed(){
+ const now=new Date(),Y=now.getFullYear(),day=(n,h=8,m=0)=>new Date(Y,now.getMonth(),now.getDate()-n,h,m);
+ const fx=(mo,d,h=9,mi=0)=>{let x=new Date(Y,mo-1,d,h,mi);if(x>now)x=new Date(Y-1,mo-1,d,h,mi);return x};
+ const lastWd=(w,h,m)=>{for(let n=1;n<8;n++){const x=day(n,h,m);if(x.getDay()===w)return x}return day(2,h,m)};
+ const it=[];let k=0;const L='https://drive.google.com/';
+ const add=(s,title,dt,o={})=>it.push({id:'s'+(k++),s,title,link:o.link??L,date:ymd(dt),note:o.note||'',type:o.type||'',scope:o.scope||'',hours:o.hours||'',t:+(o.t||dt),u:o.u||''});
+ ['ملف خطة العمل الإداري','سجل الوارد والصادر','ملف متابعة غياب المنسوبات','ملف اللجان المدرسية','نماذج الاستئذان والإجازات','ملف حصر العهد'].forEach((a,i)=>add('assigned',a,fx(9,1+i*9,9,0)));
+ const dl=['متابعة الحضور والانضباط','متابعة الحصص والانتظار','متابعة المناوبة والفسحة','متابعة منصة مدرستي','متابعة الأنشطة اللاصفية'];
+ for(let n=0,c=0;c<16&&n<60;n++){const dt=day(n,7,40),w=dt.getDay();if(w===5||w===6||(c>0&&n<3))continue;add('daily',`تقرير يومي — ${dl[c%dl.length]}`,dt,c===0?{u:'تم إضافة تقرير يومي',t:day(0,10,24)}:{});c++}
+ for(let w=1;w<=9;w++)add('weekly',`التقرير الأسبوعي — الأسبوع ${10-w}`,day(w*7-1,12,0));
+ add('term','التقرير الفصلي الأول',fx(11,20,11,0));add('term','تقرير تحليل نتائج الفصل الأول',fx(11,27,10,30));
+ add('init','مبادرة «القارئة الصغيرة»',fx(10,1));add('init','مبادرة «بيئتي مسؤوليتي»',fx(10,29));add('init','خطة مبادرة «قيمي هويتي»',day(1,15,17),{u:'تم رفع خطة مبادرة نوعية'});
+ [['اليوم الوطني السعودي',9,23],['اليوم العالمي للمعلم',10,5],['اليوم العالمي للصحة النفسية',10,10],['اليوم العالمي للتسامح',11,16],['اليوم العالمي للطفل',11,20],['اليوم الدولي لذوي الإعاقة',12,3]].forEach(([a,m,d])=>add('days',a,fx(m,d,11)));
+ ['تهيئة الفصول الدراسية','تهيئة الممرات واللوحات الإرشادية','تجهيز مركز مصادر التعلم','تهيئة المختبر المدرسي'].forEach((a,i)=>add('env',a,fx(9,1+i*5,10)));
+ add('env','ملف تهيئة البيئة المدرسية',lastWd(1,11,8),{u:'تم تحديث ملف تهيئة البيئة'});
+ add('grow','دورة التعلم النشط',fx(9,14,13),{type:'دورة',scope:'خارجية',hours:10});add('grow','ورشة التقويم البنائي',fx(10,8,13),{type:'ورشة عمل',scope:'داخلية',hours:3});add('grow','دورة الأمن الرقمي',fx(10,22,13),{type:'دورة',scope:'خارجية',hours:6});add('grow','ورشة استراتيجيات القراءة',fx(11,12,13),{type:'ورشة عمل',scope:'داخلية',hours:2});
+ ['عضوية لجنة الاختبارات','الإشراف على الإذاعة المدرسية','عضوية لجنة التميز المدرسي','رصد نتائج الاختبارات التشخيصية','عضوية لجنة الأمن والسلامة'].forEach((a,i)=>add('extra',a,fx(9,10+i*12,12)));
+ return {name:'الاسم الثلاثي',role:'مساعد إداري',work:'شؤون الموظفات والتقارير',school:'',year:'1448 هـ',targets:{},items:it};
+}
+const KEY='maktab-injaz-v2';
+/* ===== ربط قاعدة البيانات (Supabase) ===== */
+const SUPA_URL='https://xlaudftwwiqbefexboqa.supabase.co';   // مشروع Mlf-alenjaz
+const SUPA_KEY='sb_publishable_PG_s4pF2x_44HsrNVcrLjQ_PS2W5Hm6';   // المفتاح العام
+const CLOUD=!!(SUPA_URL&&SUPA_KEY&&window.supabase);
+const sb=CLOUD?window.supabase.createClient(SUPA_URL,SUPA_KEY):null;
+let canEdit=!CLOUD,user='';
+let S;
+if(!CLOUD){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!S||!Array.isArray(S.items))S=seed();S.targets=S.targets||{}}
+else S={name:'الاسم الثلاثي',role:'',work:'',school:'',year:'',targets:{},items:[]};
+const save=()=>{if(!CLOUD)try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const fromRow=r=>({id:r.id,s:r.s,title:r.title,link:r.link||'',date:String(r.date||''),note:r.note||'',type:r.type||'',scope:r.scope||'',hours:r.hours==null?'':String(r.hours),t:Date.parse(r.updated_at)||Date.now(),u:r.u||''});
+async function load(){const [p,i]=await Promise.all([sb.from('maktab_profile').select('*').eq('id',1).maybeSingle(),sb.from('maktab_items').select('*').order('date',{ascending:false}).limit(5000)]);if(p.error||i.error)throw p.error||i.error;const pr=p.data||{};Object.assign(S,{name:pr.name||'الاسم الثلاثي',role:pr.role||'',work:pr.work||'',school:pr.school||'',year:pr.year||'',targets:pr.targets||{}});S.items=(i.data||[]).map(fromRow)}
+async function checkAdmin(){const {data}=await sb.auth.getSession();const se=data&&data.session;if(!se){canEdit=false;user='';return}user=se.user.email||'';const r=await sb.rpc('maktab_is_admin');canEdit=!!r.data}
+async function db(q,ok){try{const {error}=await q;if(error)throw error;if(ok)toast(ok);return true}catch(e){toast('تعذّر الحفظ: '+(e.message||'خطأ في الاتصال'));return false}}
+const tgt=s=>+S.targets[s]||SEC[s].target;
+const list=s=>S.items.filter(x=>x.s===s).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:b.t-a.t);
+const stat=s=>{const n=S.items.filter(x=>x.s===s).length,t=tgt(s);return {n,t,pct:Math.min(100,Math.round(n/t*100))}};
+const overall=()=>Math.round(ALL.reduce((a,s)=>a+stat(s).pct,0)/ALL.length);
+const ring=(p,sz)=>`<svg class="ring" viewBox="0 0 120 120" style="width:${sz}px;height:${sz}px"><circle class="rt" cx="60" cy="60" r="48"/><circle class="rf" cx="60" cy="60" r="48" pathLength="100" stroke-dasharray="0 100" data-p="${p}" transform="rotate(-90 60 60)"/><text x="60" y="69" text-anchor="middle">%${p}</text></svg>`;
+const upTxt=x=>x.u||`تم إضافة «${x.title}» — ${SEC[x.s].short}`;
+const upLi=(x,i=0)=>`<li class="up" style="animation-delay:${i*60}ms"><span class="ui">${ic(SEC[x.s].up)}</span><div><b>${esc(upTxt(x))}</b><small>${when(x.t)}</small></div></li>`;
+const recent=n=>[...S.items].sort((a,b)=>b.t-a.t).slice(0,n);
+
+/* ---------- views ---------- */
+const fold=(s,i,h)=>{const st=stat(s);return `<a class="fold${h?' h':''}" href="#${s}" style="--i:${i}"><span class="fi">${ic(SEC[s].ic)}</span><span><span class="fn">${SEC[s].short}</span><span class="fc">${st.n} ${SEC[s].unit} · %${st.pct}</span></span><span class="chev">${ic('left')}</span></a>`};
+function vHome(){
+ const files=list('assigned').slice(0,2);
+ return `<div class="g2"><div class="stack" style="padding-top:28px">
+ <section class="panel"><div class="rib">${ic('folder')}مجلد العمل المسند إليك</div><div class="wrow">
+  <div class="grp"><a class="rlab" href="#assigned">${ic('brief')}الأعمال المسندة</a><div class="shelf h">${files.map((x,i)=>`<a class="fold h ff" href="#assigned" style="--i:${i}"><span class="fi">${ic('doc')}</span><span><span class="fn">${esc(x.title)}</span><span class="fc">${fdate(x.date)}</span></span><span class="chev">${ic('left')}</span></a>`).join('')}${canEdit?'':'<!--'}<button class="fold h add" data-add="assigned" style="--i:2"><span class="fi" style="color:inherit">${ic('plus')}</span><span class="fn">إضافة ملف</span></button>${canEdit?'':'-->'}</div></div>
+  <div class="grp"><a class="rlab" href="#reports">${ic('doc')}التقارير</a><div class="shelf h">${REP.map((s,i)=>fold(s,i+4,1)).join('')}</div></div>
+ </div></section>
+ <section class="panel"><div class="rib">${ic('users')}المجلدات المشتركة</div><div class="shelf">${SHR.map((s,i)=>fold(s,i+7)).join('')}</div></section>
+ </div>
+ <aside class="aside" style="padding-top:4px">
+  <a class="card pc" href="#stats"><span class="tx">${ic('target')}<h3>نسبة إنجاز<br>الملف المهني</h3><small>${S.items.length} إنجازًا موثقًا</small></span>${ring(overall(),130)}</a>
+  <div class="card"><div class="uh">${ic('cal')}<h3>آخر تحديث</h3></div><ul class="ups">${recent(3).map(upLi).join('')||'<li class="empty">لا توجد تحديثات بعد</li>'}</ul><a class="btn w" href="#updates">عرض كل التحديثات ${ic('left')}</a></div>
+ </aside></div>${CLOUD?'':'<p class="sample">بيانات نموذجية محفوظة في هذا المتصفح — بعد ربط قاعدة البيانات تُحفظ في السحابة.</p>'}`}
+const crumb=a=>`<nav class="crumb"><a href="#home">الرئيسية</a>${a.map(([h,t])=>` <span>‹</span> ${h?`<a href="#${h}">${t}</a>`:`<span>${t}</span>`}`).join('')}</nav>`;
+const kpi=(icn,v,l,i)=>`<div class="kpi" style="animation-delay:${i*70}ms"><span class="ki">${ic(icn)}</span><div><b>${v}</b><span>${l}</span></div></div>`;
+function months(a){const n=new Date(),r=[];for(let i=5;i>=0;i--){const d=new Date(n.getFullYear(),n.getMonth()-i,1),k=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;r.push({l:MN[d.getMonth()],v:a.filter(x=>x.date.startsWith(k)).length})}return r}
+const colChart=a=>{const m=months(a),mx=Math.max(1,...m.map(x=>x.v));return `<div class="cols">${m.map((x,i)=>`<div class="col"><b>${x.v}</b><i style="height:${Math.max(3,x.v/mx*140)}px;animation-delay:${i*80}ms"></i></div>`).join('')}</div><div class="cl">${m.map(x=>`<span>${x.l}</span>`).join('')}</div>`};
+const bars=rows=>`<div class="bars">${rows.map(([l,v,mx,txt],i)=>`<div class="br"><span>${l}</span><span class="bt"><i style="width:${mx?Math.min(100,v/mx*100):0}%;animation-delay:${i*80}ms"></i></span><b>${txt??v}</b></div>`).join('')}</div>`;
+function fileCard(x,i){const L=/^https?:\/\//i.test(x.link||'')?`<a class="open" href="${esc(x.link)}" target="_blank" rel="noopener">${ic('link')} فتح الرابط</a>`:'<span class="nolink">بدون رابط</span>';
+ const tags=[x.type&&`<span class="tag">${esc(x.type)}</span>`,x.scope&&`<span class="tag t2">${esc(x.scope)}</span>`,x.hours&&`<span class="tag">${esc(x.hours)} ساعة</span>`].filter(Boolean).join('');
+ return `<article class="file" style="--i:${Math.min(i,12)}" data-q="${esc((x.title+' '+x.note+' '+x.type+' '+x.scope).toLowerCase())}"><div class="t">${ic(x.s==='assigned'?'folder':'doc')}<b>${esc(x.title)}</b></div><div class="m"><span>${fdate(x.date)}</span>${x.note?`<span>${esc(x.note)}</span>`:''}</div>${tags?`<div class="tags">${tags}</div>`:''}<div class="a">${L}${canEdit?`<button class="ibt" data-edit="${esc(x.id)}" aria-label="تعديل">${ic('edit')}</button><button class="ibt" data-del="${esc(x.id)}" aria-label="حذف">${ic('trash')}</button>`:''}</div></article>`}
+function vSec(s){const c=SEC[s],a=list(s),st=stat(s),now=new Date(),mk=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`,linked=a.filter(x=>/^https?:/i.test(x.link||'')).length;
+ let side=`<div class="tg">${ring(st.pct,150)}<p>${st.n} من المستهدف ${st.t} ${c.unit}</p>${canEdit?`<button data-target="${s}">تعديل المستهدف</button>`:''}</div>`;
+ let extraK='';
+ if(s==='grow'){const ty=t=>a.filter(x=>x.type===t).length,sc=t=>a.filter(x=>x.scope===t).length,hrs=a.reduce((m,x)=>m+(+x.hours||0),0);extraK=kpi('clock',hrs,'ساعة تدريبية',4);
+  side=`<div class="ph">${ic('pie')}<h3>توزيع البرامج</h3></div>${bars([['دورات',ty('دورة'),a.length],['ورش عمل',ty('ورشة عمل'),a.length],['داخلية',sc('داخلية'),a.length],['خارجية',sc('خارجية'),a.length]])}<div class="tg" style="margin-top:16px"><p>%${st.pct} من المستهدف (${st.t})</p>${canEdit?`<button data-target="${s}">تعديل المستهدف</button>`:''}</div>`}
+ const filt=s==='grow'?`<div class="chips" id="chips"><button class="chip on" data-ch="">الكل</button><button class="chip" data-ch="دورة">دورات</button><button class="chip" data-ch="ورشة عمل">ورش عمل</button><button class="chip" data-ch="داخلية">داخلية</button><button class="chip" data-ch="خارجية">خارجية</button></div>`:'';
+ return `${crumb(c.parent?[['reports','التقارير'],[0,c.short]]:[[0,c.name]])}
+ <section class="panel head"><div class="rib">${ic(c.ic)}${c.name}</div><p>${c.desc}</p>${canEdit?`<button class="gbtn" data-add="${s}">${ic('plus')} ${c.add}</button>`:''}</section>
+ <div class="kpis">${kpi(c.ic,a.length,`إجمالي ${c.unit==='ملف'?'الملفات':'الإدخالات'}`,0)}${kpi('cal',a.filter(x=>x.date.startsWith(mk)).length,'أُضيفت هذا الشهر',1)}${kpi('link',linked,'لها روابط',2)}${kpi('target','%'+st.pct,'نسبة الإنجاز',3)}${extraK}</div>
+ <div class="dash"><section class="panel"><div class="ph">${ic('chart')}<h3>الإضافات خلال آخر ستة أشهر</h3></div>${colChart(a)}</section><section class="panel">${side}</section></div>
+ <section class="panel listp"><div class="lh"><h3>${ic('folder')}${s==='assigned'?'الملفات':'السجل'} <small class="fc">(${a.length})</small></h3>${filt}<label class="srch">${ic('search')}<input id="q" type="search" placeholder="بحث…" aria-label="بحث"></label></div>
+ <div class="files" id="files">${a.map(fileCard).join('')||`<div class="empty">${canEdit?`لا توجد إدخالات بعد — اضغطي «${c.add}».`:'لا توجد إدخالات بعد.'}</div>`}</div></section>`}
+function vReports(){const tot=REP.reduce((m,s)=>m+stat(s).n,0),tt=REP.reduce((m,s)=>m+stat(s).t,0),a=S.items.filter(x=>REP.includes(x.s)).sort((x,y)=>y.t-x.t);
+ return `${crumb([[0,'التقارير']])}<section class="panel head"><div class="rib">${ic('doc')}التقارير</div><p>تنقسم التقارير إلى ثلاثة ملفات: يومية وأسبوعية وفصلية. اختاري الملف لعرض لوحته وإضافة تقرير.</p></section>
+ <section class="panel" style="margin-top:22px;padding-top:4px"><div class="shelf h">${REP.map((s,i)=>fold(s,i,1)).join('')}</div></section>
+ <div class="kpis">${kpi('doc',tot,'إجمالي التقارير',0)}${REP.map((s,i)=>kpi('cal',stat(s).n,SEC[s].name,i+1)).join('')}</div>
+ <div class="dash"><section class="panel"><div class="ph">${ic('chart')}<h3>المنجز مقابل المستهدف</h3></div>${bars(REP.map(s=>{const st=stat(s);return [SEC[s].short,st.n,st.t,`${st.n}/${st.t}`]}))}<div class="ph" style="margin-top:22px">${ic('cal')}<h3>التقارير خلال آخر ستة أشهر</h3></div>${colChart(a)}</section><section class="panel"><div class="tg">${ring(Math.min(100,Math.round(tot/tt*100)),150)}<p>نسبة إنجاز التقارير</p></div><div class="ph">${ic('bell')}<h3>أحدث التقارير</h3></div><ul class="ups">${a.slice(0,4).map(upLi).join('')}</ul></section></div>`}
+function vUpdates(){const a=[...S.items].sort((x,y)=>y.t-x.t);return `${crumb([[0,'التحديثات']])}<section class="panel head"><div class="rib">${ic('bell')}آخر التحديثات</div><p>كل ما أُضيف أو عُدِّل في الملف، الأحدث أولًا.</p></section><section class="panel listp" style="margin-top:22px"><ul class="ups">${a.slice(0,60).map(upLi).join('')||'<li class="empty">لا توجد تحديثات</li>'}</ul></section>`}
+function vStats(){const o=overall(),g=list('grow'),best=[...ALL].sort((a,b)=>stat(b).pct-stat(a).pct);
+ return `${crumb([[0,'الإحصائيات']])}<section class="panel head"><div class="rib">${ic('pie')}لوحة الإحصائيات</div><p>نظرة شاملة على إنجاز الملف المهني بكل أقسامه.</p></section>
+ <div class="kpis">${kpi('target','%'+o,'إنجاز الملف المهني',0)}${kpi('folder',S.items.length,'كل الإدخالات',1)}${kpi('doc',REP.reduce((m,s)=>m+stat(s).n,0),'التقارير',2)}${kpi('cap',g.length,'دورات وورش',3)}${kpi('clock',g.reduce((m,x)=>m+(+x.hours||0),0),'ساعة تدريبية',4)}</div>
+ <div class="dash"><section class="panel"><div class="ph">${ic('chart')}<h3>نسبة الإنجاز لكل قسم</h3></div>${bars(ALL.map(s=>{const st=stat(s);return [SEC[s].short,st.pct,100,'%'+st.pct]}))}</section>
+ <section class="panel"><div class="tg">${ring(o,160)}<p>الأعلى إنجازًا: <b style="color:var(--teal)">${SEC[best[0]].short}</b><br>يحتاج متابعة: <b style="color:var(--gold2)">${SEC[best.at(-1)].short}</b></p></div><div class="ph">${ic('cal')}<h3>كل الإضافات خلال ستة أشهر</h3></div>${colChart(S.items)}</section></div>`}
+
+/* ---------- router ---------- */
+const view=$('#view');let cur='';
+function route(anim=true){let k=(location.hash||'#home').slice(1);if(!(k in SEC)&&!['home','reports','updates','stats'].includes(k))k='home';
+ const html=k==='home'?vHome():k==='reports'?vReports():k==='updates'?vUpdates():k==='stats'?vStats():vSec(k);
+ const navKey=SEC[k]?.parent||k;$$('.nv').forEach(b=>b.classList.toggle('on',b.dataset.k===navKey));
+ const swap=()=>{view.innerHTML=html;requestAnimationFrame(()=>requestAnimationFrame(()=>$$('.rf',view).forEach(r=>r.setAttribute('stroke-dasharray',`${r.dataset.p} 100`))))};
+ const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ if(anim&&cur&&cur!==k&&!reduce&&view.animate){view.animate([{transform:'perspective(1800px) rotateY(0)',opacity:1},{transform:'perspective(1800px) rotateY(-70deg)',opacity:0}],{duration:320,easing:'ease-in'}).onfinish=()=>{swap();view.animate([{transform:'perspective(1800px) rotateY(55deg)',opacity:0},{transform:'perspective(1800px) rotateY(0)',opacity:1}],{duration:520,easing:'cubic-bezier(.2,.8,.2,1)'})};const t=$('.top');if(scrollY>t.offsetHeight)scrollTo({top:t.offsetTop+t.offsetHeight-10})}else swap();
+ cur=k;$('#app').classList.remove('open')}
+function header(){$('#wName').textContent=S.name;$('#wRole').textContent=S.role||'—';$('#wWork').textContent=S.work||'—';
+ $('#navList').innerHTML=NAV.map(([k,l,i])=>k==='settings'?`<button class="nv" data-k="settings" data-set>${ic(canEdit?i:'user')}<span>${canEdit?l:'تسجيل الدخول'}</span></button>`:`<a class="nv" data-k="${k}" href="#${k}">${ic(i)}<span>${l}</span>${k==='updates'&&S.items.some(x=>Date.now()-x.t<864e5)?'<i class="dot"></i>':''}</a>`).join('');
+ $$('.nv').forEach(b=>b.classList.toggle('on',b.dataset.k===(SEC[cur]?.parent||cur)))}
+const refresh=()=>{save();header();route(false)};
+
+/* ---------- dialog ---------- */
+const dlg=$('#dlg'),dF=$('#dForm');let dMode=null;
+const dHead=(t,icn)=>`<div class="dh">${ic(icn)}<h3 id="dT">${t}</h3><button type="button" data-close aria-label="إغلاق">${ic('x')}</button></div>`;
+function openDlg(html,mode){dMode=mode;dF.innerHTML=html;dlg.hidden=false;requestAnimationFrame(()=>dlg.classList.add('show'));setTimeout(()=>dF.querySelector('input,select')?.focus(),60)}
+function closeDlg(){dlg.classList.remove('show');setTimeout(()=>dlg.hidden=true,300)}
+function itemForm(s,x){const c=SEC[s];x=x||{};const g=s==='grow';
+ openDlg(`${dHead(x.id?'تعديل':c.add,c.ic)}<div class="fl">
+ <label>${c.tl}<input name="title" required maxlength="140" value="${esc(x.title||'')}" placeholder="${c.ph}"></label>
+ <label>الرابط<input name="link" type="url" inputmode="url" value="${esc(x.link||'')}" placeholder="https://drive.google.com/…"></label>
+ ${g?`<div class="two"><label>النوع<select name="type">${['دورة','ورشة عمل'].map(o=>`<option${x.type===o?' selected':''}>${o}</option>`).join('')}</select></label><label>الجهة<select name="scope">${['داخلية','خارجية'].map(o=>`<option${x.scope===o?' selected':''}>${o}</option>`).join('')}</select></label></div>`:''}
+ <div class="two"><label>التاريخ<input type="date" name="date" required value="${esc(x.date||ymd(new Date()))}"></label>${g?`<label>عدد الساعات<input type="number" name="hours" min="0" max="500" value="${esc(x.hours||'')}"></label>`:'<span></span>'}</div>
+ <label>ملاحظة<input name="note" maxlength="160" value="${esc(x.note||'')}" placeholder="اختياري"></label>
+ <div class="fa"><button class="btn">${ic('check')} حفظ</button><button type="button" class="lbtn" data-close>إلغاء</button></div></div>`,{t:'item',s,id:x.id})}
+function setForm(){openDlg(`${dHead('بيانات صاحبة الملف','gear')}<div class="fl">
+ <label>الاسم الثلاثي<input name="name" required maxlength="60" value="${esc(S.name)}"></label>
+ <label>المسمى الوظيفي<input name="role" maxlength="60" value="${esc(S.role)}" placeholder="مثال: مساعد إداري"></label>
+ <label>العمل المسند لها<input name="work" maxlength="80" value="${esc(S.work)}"></label>
+ <div class="two"><label>المدرسة<input name="school" maxlength="80" value="${esc(S.school)}"></label><label>العام الدراسي<input name="year" maxlength="30" value="${esc(S.year)}"></label></div>
+ <div class="fa"><button class="btn">${ic('check')} حفظ</button><button type="button" class="lbtn" data-close>إغلاق</button>${CLOUD?`<button type="button" class="lbtn red" data-b="logout">تسجيل الخروج</button>`:''}</div>${CLOUD?`<p style="margin:0;font-size:13px;color:var(--mut)">مسجّلة الدخول: <span dir="ltr">${esc(user)}</span> — البيانات محفوظة في قاعدة البيانات.</p>`:''}<hr>
+ <label>نسخة احتياطية — انسخيها واحفظيها، أو الصقي نسخة سابقة ثم استعيديها<textarea id="bk" spellcheck="false"></textarea></label>
+ <div class="fa"><button type="button" class="lbtn" data-b="exp">نسخ البيانات</button><button type="button" class="lbtn" data-b="imp">استعادة من النص</button><button type="button" class="lbtn red" data-b="reset">مسح كل الإدخالات</button></div></div>`,{t:'set'})}
+function loginForm(){openDlg(`${dHead('تسجيل الدخول للتعديل','user')}<div class="fl"><p style="margin:0;color:var(--mut);font-size:14px">المشاهدة متاحة للجميع، والإضافة والتعديل لصاحبة الملف فقط.</p><label>البريد الإلكتروني<input name="email" type="email" required autocomplete="email" dir="ltr"></label><label>كلمة المرور<input name="pw" type="password" required minlength="6" autocomplete="current-password" dir="ltr"></label><div class="fa"><button class="btn">${ic('check')} دخول</button><button type="button" class="lbtn" data-b="signup">إنشاء حساب أول مرة</button><button type="button" class="lbtn" data-close>إلغاء</button></div></div>`,{t:'login'})}
+function targetForm(s){openDlg(`${dHead('المستهدف — '+SEC[s].short,'target')}<div class="fl"><label>العدد المستهدف من ${SEC[s].unit}<input name="tg" type="number" min="1" max="999" required value="${tgt(s)}"></label><div class="fa"><button class="btn">${ic('check')} حفظ</button><button type="button" class="lbtn" data-close>إلغاء</button></div></div>`,{t:'tg',s})}
+dF.addEventListener('submit',async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(dF));const m=dMode,btn=dF.querySelector('.btn');if(btn)btn.disabled=true;
+ try{
+ if(m.t==='login'){const {error}=await sb.auth.signInWithPassword({email:String(f.email).trim(),password:String(f.pw)});if(error){toast('البريد أو كلمة المرور غير صحيحة');return}await checkAdmin();await load();toast(canEdit?'أهلًا بك — يمكنك التعديل الآن':'هذا الحساب لا يملك صلاحية التعديل')}
+ else if(m.t==='item'){let link=String(f.link||'').trim();if(link&&!/^https?:\/\//i.test(link))link='https://'+link;const data={title:String(f.title).trim(),link,date:f.date||ymd(new Date()),note:String(f.note||'').trim(),type:f.type||'',scope:f.scope||'',hours:f.hours||''};if(!data.title)return;
+  const u=m.id?`تم تحديث «${data.title}» — ${SEC[m.s].short}`:'';
+  if(CLOUD){const row={s:m.s,...data,hours:data.hours===''?null:+data.hours,u};if(!await db(m.id?sb.from('maktab_items').update(row).eq('id',m.id):sb.from('maktab_items').insert(row),m.id?'تم التعديل':'تمت الإضافة'))return;await load()}
+  else if(m.id){Object.assign(S.items.find(i=>i.id===m.id),data,{t:Date.now(),u});toast('تم التعديل')}
+  else{S.items.push({id:'u'+Date.now().toString(36),s:m.s,...data,t:Date.now(),u:''});toast('تمت الإضافة')}}
+ else if(m.t==='set'){const p={};for(const k of ['name','role','work','school','year'])p[k]=String(f[k]??'').trim();p.name=p.name||'الاسم الثلاثي';if(CLOUD&&!await db(sb.from('maktab_profile').update(p).eq('id',1)))return;Object.assign(S,p);toast('تم حفظ البيانات')}
+ else if(m.t==='tg'){const t={...S.targets,[m.s]:Math.max(1,+f.tg||1)};if(CLOUD&&!await db(sb.from('maktab_profile').update({targets:t}).eq('id',1)))return;S.targets=t;toast('تم تحديث المستهدف')}
+ closeDlg();refresh()}finally{if(btn)btn.disabled=false}});
+dF.addEventListener('click',async e=>{if(e.target.closest('[data-close]')){closeDlg();return}const b=e.target.closest('[data-b]');if(!b)return;const k=b.dataset.b;
+ if(k==='signup'){const em=dF.elements.email.value.trim(),pw=dF.elements.pw.value;if(!em||pw.length<6){toast('اكتبي البريد وكلمة مرور من 6 أحرف على الأقل');return}const {error}=await sb.auth.signUp({email:em,password:pw});toast(error?'تعذّر إنشاء الحساب: '+error.message:'تم إنشاء الحساب — إن وصلك بريد تأكيد فأكّديه ثم سجّلي الدخول');return}
+ if(k==='logout'){await sb.auth.signOut();canEdit=false;user='';closeDlg();refresh();toast('تم تسجيل الخروج');return}
+ if(k==='exp'){const t=JSON.stringify(S);$('#bk').value=t;try{await navigator.clipboard.writeText(t);toast('تم نسخ البيانات')}catch(er){$('#bk').select();toast('حدّدي النص وانسخيه')}}
+ else if(k==='imp'){try{const o=JSON.parse($('#bk').value);if(!o||!Array.isArray(o.items))throw 0;o.items=o.items.filter(x=>x&&SEC[x.s]&&x.title).map(x=>({id:String(x.id||Math.random().toString(36).slice(2)),s:x.s,title:String(x.title),link:/^https?:\/\//i.test(x.link||'')?String(x.link):'',date:String(x.date||ymd(new Date())),note:String(x.note||''),type:String(x.type||''),scope:String(x.scope||''),hours:String(x.hours||''),t:+x.t||Date.now(),u:String(x.u||'')}));if(CLOUD){if(!await db(sb.from('maktab_items').insert(o.items.map(({id,t,...r})=>({...r,hours:r.hours===''?null:+r.hours})))))return;await load()}else S={...S,...o,targets:o.targets||{}};closeDlg();refresh();toast('تمت الاستعادة')}catch(er){toast('النص غير صالح')}}
+ else if(k==='reset'){if(!b.dataset.arm){b.dataset.arm=1;b.textContent='اضغطي مرة أخرى للتأكيد';setTimeout(()=>{delete b.dataset.arm;b.textContent='مسح كل الإدخالات'},3500);return}if(CLOUD){if(!await db(sb.from('maktab_items').delete().not('id','is',null)))return}S.items=[];closeDlg();refresh();toast('تم المسح')}});
+dlg.addEventListener('click',e=>{if(e.target===dlg)closeDlg()});
+
+/* ---------- events ---------- */
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2200)};
+document.addEventListener('click',e=>{const t=e.target;let b;
+ if((b=t.closest('[data-add],[data-edit],[data-target]'))&&!canEdit){loginForm()}
+ else if(b=t.closest('[data-add]'))itemForm(b.dataset.add);
+ else if(b=t.closest('[data-edit]')){const x=S.items.find(i=>i.id===b.dataset.edit);if(x)itemForm(x.s,x)}
+ else if(b=t.closest('[data-del]')){if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='تأكيد الحذف';setTimeout(()=>{if(b.isConnected){b.classList.remove('arm');b.innerHTML=ic('trash')}},3000);return}const id=b.dataset.del;(async()=>{if(CLOUD&&!await db(sb.from('maktab_items').delete().eq('id',id)))return;S.items=S.items.filter(i=>i.id!==id);refresh();toast('تم الحذف')})()}
+ else if(b=t.closest('[data-target]'))targetForm(b.dataset.target);
+ else if(t.closest('[data-set]')||t.closest('#who')){$('#app').classList.remove('open');canEdit?setForm():loginForm()}
+ else if(b=t.closest('[data-ch]')){$$('#chips .chip').forEach(c=>c.classList.toggle('on',c===b));filter()}});
+function filter(){const q=($('#q')?.value||'').trim().toLowerCase(),ch=($('#chips .on')?.dataset.ch||'').toLowerCase();$$('#files .file').forEach(f=>{const d=f.dataset.q;f.hidden=!(d.includes(q)&&d.includes(ch))})}
+document.addEventListener('input',e=>{if(e.target.id==='q')filter()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dlg.hidden)closeDlg()});
+$('#menu').addEventListener('click',()=>$('#app').classList.add('open'));
+$('#sx').addEventListener('click',()=>$('#app').classList.remove('open'));
+$('#scrim').addEventListener('click',()=>$('#app').classList.remove('open'));
+addEventListener('hashchange',()=>route(true));
+header();
+if(CLOUD){view.innerHTML='<p class="sample" style="padding:60px 0">جارٍ تحميل الملف…</p>';(async()=>{try{await checkAdmin();await load()}catch(e){toast('تعذّر الاتصال بقاعدة البيانات')}header();route(false)})();
+ sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT'){canEdit=false;user='';header();route(false)}})}
+else route(false);
+}
+</script>
+</body>
+</html>
